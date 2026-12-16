@@ -234,6 +234,33 @@ header {
   }
 }
 
+.nama {
+  font: 800 clamp(3rem, 11vw, 8rem) / 0.95 var(--head);
+  letter-spacing: -0.03em;
+  max-width: none;
+  margin: 0.5rem 0 1.5rem;
+}
+
+.nama span {
+  display: block;
+}
+
+.nama .outline {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--ink);
+}
+
+.tagline {
+  font: 600 clamp(1.2rem, 2.5vw, 1.6rem) / 1.3 var(--head);
+  max-width: 32ch;
+}
+
+.bio {
+  color: var(--muted);
+  max-width: 40rem;
+  margin-top: 1rem;
+}
+
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 7rem;
