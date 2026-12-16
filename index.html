@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rinaldo Dwi Ferdianzah | Portofolio</title>
+  <meta name="description" content="Portofolio Rinaldo Dwi Ferdianzah, mahasiswa Sistem Informasi yang membuat aplikasi Android dan desktop.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <a href="#atas">Rinaldo</a>
+    <nav>
+      <a href="#proyek">Proyek</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main id="atas">
+    <section class="hero">
+      <p>Mahasiswa Sistem Informasi</p>
+      <h1>Saya membuat aplikasi Android dan desktop yang menyelesaikan masalah nyata.</h1>
+      <p>Rinaldo Dwi Ferdianzah, angkatan 2025 di Institut Teknologi dan Bisnis Tuban. Saya belajar dengan membangun aplikasi dari nol, dari tampilan sampai logikanya.</p>
+      <a class="btn" href="#proyek">Lihat proyek</a>
+    </section>
+
+    <section id="proyek">
+      <h2>Proyek</h2>
+      <div class="filters" role="group" aria-label="Filter proyek">
+  <button class="chip on" data-filter="all" aria-pressed="true">Semua</button>
+  <button class="chip" data-filter="android" aria-pressed="false">Android</button>
+  <button class="chip" data-filter="desktop" aria-pressed="false">Desktop</button>
+</div>
+      <div class="grid">
+
+        <article class="card android">
+          <p class="meta">Android</p>
+          <h3>Jahitku</h3>
+          <p>Aplikasi Android untuk mencatat pesanan jahit. Dibuat untuk owner toko jahit.</p>
+          <ul class="stack">
+            <li>Java</li>
+            <li>firebase</li>
+            <li>Android Studio</li>
+          </ul>
+          <p class="card-links"><a href="https://github.com/Rinaldo16">Kode</a></p>
+        </article>
+
+        <article class="card desktop">
+          <p class="meta">Desktop</p>
+          <h3>Sistem Perpustakaan</h3>
+          <p>Aplikasi desktop untuk mengelola data buku, data anggota dan peminjaman.</p>
+          <ul class="stack">
+            <li>Java</li>
+            <li>SQLite</li>
+          </ul>
+          <p class="card-links"><a href="https://github.com/Rinaldo16">Kode</a></p>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="keahlian">
+      <h2>Keahlian</h2>
+      <div class="skills">
+
+        <div class="skill-group">
+          <h3>Android</h3>
+          <div class="skill">
+            <span>Pengembangan aplikasi Android</span>
+            <span class="dots" role="img" aria-label="4 dari 5">
+              <span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <h3>Desktop</h3>
+          <div class="skill">
+            <span>Pengembangan aplikasi desktop</span>
+            <span class="dots" role="img" aria-label="4 dari 5">
+              <span class="f"></span><span class="f"></span><span class="f"></span><span class="f"></span><span></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="skill-group">
+  <h3>Perancangan sistem</h3>
+  <div class="skill">
+    <span>UML (use case, activity, sequence, class)</span>
+    <span class="dots" role="img" aria-label="3 dari 5">
+      <span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span>
+    </span>
+  </div>
+  <div class="skill">
+    <span>Flowchart</span>
+    <span class="dots" role="img" aria-label="3 dari 5">
+      <span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span>
+    </span>
+  </div>
+  <div class="skill">
+    <span>ERD dan perancangan database</span>
+    <span class="dots" role="img" aria-label="3 dari 5">
+      <span class="f"></span><span class="f"></span><span class="f"></span><span></span><span></span>
+    </span>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p class="lead">Terbuka untuk magang, kolaborasi proyek, dan kesempatan belajar.</p>
+      <p><a class="btn" href="mailto:rinaldodwif@gmail.com">rinaldodwif@gmail.com</a></p>
+      <ul class="links">
+        <li><a href="https://github.com/Rinaldo16" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+
+      <section id="diagram">
+  <h2>Perancangan sistem</h2>
+  <p class="lead">Diagram yang saya buat untuk merancang aplikasi sebelum menulis kode.</p>
+  <div class="grid">
+
+    <figure class="diagram">
+      <a href="img/erd-perpustakaan.png" target="_blank" rel="noopener">
+        <img src="img/erd-perpustakaan.png"
+             alt="ERD sistem perpustakaan yang menghubungkan anggota, buku, dan peminjaman"
+             loading="lazy">
+      </a>
+      <figcaption>
+        <strong>ERD</strong> Sistem Perpustakaan
+        <br><span class="meta">Relasi antara anggota, buku, dan peminjaman.</span>
+      </figcaption>
+    </figure>
+
+  </div>
+</section>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2026 Rinaldo Dwi Ferdianzah</small>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
