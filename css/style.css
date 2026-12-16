@@ -1,11 +1,12 @@
 :root {
-  --bg: #EDF0F5;
-  --surface: #FFFFFF;
-  --ink: #16213E;
-  --muted: #56607A;
-  --line: #D3D9E4;
-  --accent: #2447F5;
-    --data: #E08A00;
+  color-scheme: dark;
+  --bg: #0B1210;
+  --surface: #121C19;
+  --ink: #E8F1EE;
+  --muted: #93A59F;
+  --line: #22332E;
+  --accent: #2DD4A8;
+  --data: #F5B544;
   --head: "Bricolage Grotesque", system-ui, sans-serif;
   --body: "Public Sans", system-ui, sans-serif;
 }
@@ -88,13 +89,13 @@ h2 {
   padding: 0.75rem 1.4rem;
   border-radius: 0.5rem;
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   text-decoration: none;
   font-weight: 600;
 }
 
 .btn:hover {
-  background: var(--accent);
+  color: var(--bg);
 }
 
 h3 {
@@ -202,7 +203,7 @@ h3 {
 
 .chip.on {
   background: var(--ink);
-  color: #fff;
+  color: var(--bg);
   border-color: var(--ink);
 }
 
@@ -218,7 +219,7 @@ header {
   position: sticky;
   top: 0;
   z-index: 5;
-  background: rgba(237, 240, 245, 0.92);
+  background: rgba(11, 18, 16, 0.92);
   backdrop-filter: blur(8px);
 }
 
