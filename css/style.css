@@ -262,6 +262,84 @@ header {
   margin-top: 1rem;
 }
 
+.about {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem;
+  margin-top: 1.5rem;
+}
+
+.about-text {
+  flex: 1 1 24rem;
+  display: grid;
+  gap: 1rem;
+  max-width: 40rem;
+}
+
+.avatar {
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 3rem rgba(45, 212, 168, 0.25);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.sub {
+  margin-top: 3rem;
+}
+
+h4 {
+  font: 600 1.05rem/1.3 var(--head);
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0 0.5rem;
+  border-left: 2px solid var(--line);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 1.75rem 1.75rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 0.3rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
+.timeline li.now::before {
+  background: var(--accent);
+}
+
+.timeline time {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.timeline p {
+  color: var(--muted);
+}
+
 @media (max-width: 600px) {
   html {
     scroll-padding-top: 7rem;
