@@ -475,3 +475,98 @@ html.js:not(.siap) {
   padding: 0.9rem 1rem;
   font-size: 0.95rem;
 }
+
+
+/* ===== Tahap 10: animasi ===== */
+
+/* Muncul saat di-scroll */
+.js .reveal {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.7s ease var(--d, 0s),
+              translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+
+.js .reveal.tampil {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Kartu terangkat saat disentuh kursor */
+.js .card.reveal {
+  transition: opacity 0.7s ease var(--d, 0s),
+              translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s),
+              transform 0.25s ease,
+              box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.35);
+}
+
+/* Foto: melayang, miring, goyang */
+.avatar {
+  cursor: pointer;
+  animation: melayang 6s ease-in-out infinite;
+  transition: transform 0.15s ease-out;
+}
+
+.avatar.goyang {
+  animation: melayang 6s ease-in-out infinite, goyang 0.8s ease;
+}
+
+@keyframes melayang {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -0.6rem; }
+}
+
+@keyframes goyang {
+  0%, 100% { rotate: 0deg; }
+  20%      { rotate: -9deg; }
+  40%      { rotate: 7deg; }
+  60%      { rotate: -5deg; }
+  80%      { rotate: 3deg; }
+}
+
+/* Titik skill terisi bergantian */
+.js .dots .f {
+  scale: 0;
+  transition: scale 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.js .skill-group.tampil .dots .f { scale: 1; }
+.js .skill-group.tampil .dots .f:nth-child(1) { transition-delay: 0.2s; }
+.js .skill-group.tampil .dots .f:nth-child(2) { transition-delay: 0.3s; }
+.js .skill-group.tampil .dots .f:nth-child(3) { transition-delay: 0.4s; }
+.js .skill-group.tampil .dots .f:nth-child(4) { transition-delay: 0.5s; }
+.js .skill-group.tampil .dots .f:nth-child(5) { transition-delay: 0.6s; }
+
+/* Bar progres dan cahaya kursor */
+.progres {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+  z-index: 50;
+}
+
+.sorot {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(28rem circle at var(--x, 50%) var(--y, 30%),
+              rgba(45, 212, 168, 0.1), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar { animation: none; }
+  .card:hover { transform: none; }
+  .js .reveal { opacity: 1; translate: none; transition: none; }
+  .js .dots .f { scale: 1; transition: none; }
+}
