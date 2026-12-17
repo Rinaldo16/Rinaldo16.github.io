@@ -24,6 +24,7 @@
     <nav>
       <a href="#tentang">Tentang</a>
       <a href="#proyek">Proyek</a>
+      <a href="#diagram">Diagram</a>
       <a href="#keahlian">Keahlian</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -37,7 +38,7 @@
     <span class="outline">FERDIANZAH</span>
   </h1>
   <p class="tagline">Saya membuat aplikasi Android dan desktop yang menyelesaikan masalah nyata.</p>
-  <p class="bio">Rinaldo Dwi Ferdianzah, angkatan 2025 di Institut Teknologi dan Bisnis Tuban. Saya belajar dengan membangun aplikasi dari nol, dari tampilan sampai logikanya.</p>
+  <p class="bio">Rinaldo Dwi Ferdianzah, angkatan 2025 di Institut Teknologi dan Bisnis Tuban. Saya belajar dengan membangun aplikasi dari nol, dari UI sampai UXnya.</p>
   <a class="btn" href="#proyek">Lihat proyek</a>
 </section>
 
@@ -104,27 +105,41 @@
 
       </div>
     </section>
-<!-- 
-     <section id="diagram">
+
+    <section id="diagram">
   <h2>Perancangan sistem</h2>
-  <p class="lead">Diagram yang saya buat untuk merancang aplikasi sebelum menulis kode.</p>
-  <div class="grid">
+  <p class="lead">Diagram yang saya buat untuk merancang aplikasi Jahitku sebelum menulis kode. Klik gambar untuk memperbesar.</p>
+
+  <div class="grid grid-diagram">
 
     <figure class="diagram">
-      <a href="img/erd-perpustakaan.png" target="_blank" rel="noopener">
-        <img src="img/erd-perpustakaan.png"
-             alt="ERD sistem perpustakaan yang menghubungkan anggota, buku, dan peminjaman"
+      <a href="img/usecase-jahitku.png" target="_blank" rel="noopener">
+        <img src="img/usecase-jahitku.png"
+             alt="Use case diagram aplikasi Jahitku. Aktor Penjahit mengelola pelanggan, pesanan, dan ukuran, melihat beranda dan laporan, mengatur pengingat dan profil usaha, serta melakukan backup dan pemulihan. Aktor Sistem mengirim notifikasi."
              loading="lazy">
       </a>
       <figcaption>
-        <strong>ERD</strong> Sistem Perpustakaan
-        <br><span class="meta">Relasi antara anggota, buku, dan peminjaman.</span>
+        <strong>Use case</strong> Jahitku
+        <br><span class="meta">Fitur utama aplikasi dan hubungannya dengan penjahit dan sistem.</span>
+      </figcaption>
+    </figure>
+
+    <figure class="diagram">
+      <a href="img/sequence-pesanan-jahitku.png" target="_blank" rel="noopener">
+        <img src="img/sequence-pesanan-jahitku.png"
+             alt="Sequence diagram menambah atau mengubah pesanan di Jahitku, dari memilih pelanggan dan mengisi data, validasi, sampai data pesanan tersimpan di database."
+             loading="lazy">
+      </a>
+      <figcaption>
+        <strong>Sequence diagram</strong> Tambah/ubah pesanan
+        <br><span class="meta">Alur dari layar ke database, termasuk validasi data.</span>
       </figcaption>
     </figure>
 
   </div>
-</section> -->
-<section id="keahlian">
+</section>
+
+    <section id="keahlian">
   <h2>Keahlian</h2>
   <p class="lead">Skala 1 sampai 5. Level 3 berarti sudah saya pakai untuk membangun proyek sendiri.</p>
   <div class="skills">
@@ -184,7 +199,7 @@
 
     <section id="kontak">
       <h2>Kontak</h2>
-      <p class="lead">Terbuka untuk magang, kolaborasi proyek, dan kesempatan belajar.</p>
+      <p class="lead">Klik pada tautan di bawah ini untuk menghubungi saya.</p>
       <p><a class="btn" href="mailto:rinaldodwif@gmail.com">rinaldodwif@gmail.com</a></p>
       <ul class="links">
         <li><a href="https://github.com/Rinaldo16" target="_blank" rel="noopener">GitHub</a></li>

@@ -456,15 +456,22 @@ html.js:not(.siap) {
   overflow: hidden;
 }
 
+.grid-diagram {
+  grid-template-columns: repeat(auto-fill, 17rem);
+  gap: 1.25rem;
+}
+
 .diagram img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
   object-fit: contain;
   background: #fff;
   border-bottom: 1px solid var(--line);
+  cursor: zoom-in;
 }
 
 .diagram figcaption {
-  padding: 1rem 1.2rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.95rem;
 }
