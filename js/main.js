@@ -251,6 +251,7 @@ chips.forEach((chip) => {
 
     avatar.addEventListener("pointermove", (e) => { kursor = posisi(e); nyalakan(); });
     avatar.addEventListener("pointerleave", () => { kursor = null; nyalakan(); });
+        let tutupFoto;
     avatar.addEventListener("click", () => {
       for (const p of butir) {
         const a = Math.random() * Math.PI * 2;
@@ -259,6 +260,16 @@ chips.forEach((chip) => {
         p.vy += Math.sin(a) * s;
       }
       nyalakan();
+
+      // Munculkan foto asli (berwarna, latar merah) di belakang butiran
+      img.style.transition = "opacity .25s ease";
+      img.style.filter = "none";
+      img.style.opacity = "1";
+      clearTimeout(tutupFoto);
+      tutupFoto = setTimeout(() => {
+        img.style.transition = "opacity .7s ease";
+        img.style.opacity = "0";
+      }, 900);
     });
 
     // Mulai saat foto terlihat di layar
