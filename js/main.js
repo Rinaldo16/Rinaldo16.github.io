@@ -175,7 +175,7 @@ chips.forEach((chip) => {
           x: Math.random() * ukuran,
           y: Math.random() * ukuran,
           vx: 0, vy: 0,
-          k: 0.03 + Math.random() * 0.06,       // kekuatan tarikan
+          k: 0.15 + Math.random() * 0.035,       // kekuatan tarikan
           tunda: Math.random() * 0.9,            // berangkat bergantian
           warna: "rgb(" + abu + "," + abu + "," + abu + ")"
         });
@@ -194,14 +194,20 @@ chips.forEach((chip) => {
     avatar.append(kanvas);
 
     // 4. Animasi
-    const R = ukuran * 0.18;   // jangkauan dorongan kursor
+    const R = ukuran * 0.24;   // jangkauan dorongan kursor
     let kursor = null;
     let jalan = false;
+        let terbentuk = false;
     let waktu0 = 0;
 
     function frame(t) {
       if (!waktu0) waktu0 = t;
       const detik = (t - waktu0) / 1000;
+            if (!terbentuk && detik > 2.4) {
+        terbentuk = true;
+        img.style.filter = "none";   // warna asli, latar merah
+        img.style.opacity = "1";     // diam di bawah butiran
+      }
       ctx.clearRect(0, 0, ukuran, ukuran);
       let aktif = false;
 
@@ -251,7 +257,6 @@ chips.forEach((chip) => {
 
     avatar.addEventListener("pointermove", (e) => { kursor = posisi(e); nyalakan(); });
     avatar.addEventListener("pointerleave", () => { kursor = null; nyalakan(); });
-        let tutupFoto;
     avatar.addEventListener("click", () => {
       for (const p of butir) {
         const a = Math.random() * Math.PI * 2;
@@ -260,16 +265,6 @@ chips.forEach((chip) => {
         p.vy += Math.sin(a) * s;
       }
       nyalakan();
-
-      // Munculkan foto asli (berwarna, latar merah) di belakang butiran
-      img.style.transition = "opacity .25s ease";
-      img.style.filter = "none";
-      img.style.opacity = "1";
-      clearTimeout(tutupFoto);
-      tutupFoto = setTimeout(() => {
-        img.style.transition = "opacity .7s ease";
-        img.style.opacity = "0";
-      }, 900);
     });
 
     // Mulai saat foto terlihat di layar
