@@ -79,3 +79,18 @@ article.jalur-kartu:nth-of-type(even) { grid-column: 2; --w: var(--data); }
   article.jalur-kartu:nth-of-type(n) { grid-column: 1; grid-row: auto; }
   .jalur-garis { display: none; }
 }
+
+/* ---------- Kontak ---------- */
+.panel-kontak { --w: var(--accent); margin-top: 0; }
+.kontak-kepala { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.kontak-kepala .jalur-judul { margin: .7rem 0 0; }
+.kanal { list-style: none; padding: 0; display: grid; gap: .8rem; }
+.kanal-baris { display: flex; align-items: center; gap: 1rem; padding: .9rem 1.1rem; border: 1px solid var(--line); border-radius: 1rem; background: rgba(255,255,255,.02); text-decoration: none; transition: border-color .25s, background .25s, translate .25s; }
+.kanal-baris:hover { border-color: var(--accent); background: rgba(45,212,168,.07); translate: .25rem 0; }
+.kanal-teks { display: grid; gap: .15rem; min-width: 0; }
+.kanal-teks b { font-weight: 600; }
+.kanal-teks small { font: 500 .8rem var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.kanal-baris .jk-panah { transition: translate .25s; }
+.kanal-baris:hover .jk-panah { translate: .2rem -.2rem; }
+.kanal-status { display: flex; align-items: center; gap: .7rem; margin-top: 1.6rem; color: var(--muted); font-size: .92rem; }
+.kanal-status i { width: .55rem; height: .55rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 .8rem var(--accent); }
