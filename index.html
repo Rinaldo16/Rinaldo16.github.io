@@ -7,16 +7,40 @@
   <meta name="description" content="Portofolio Rinaldo Dwi Ferdianzah, mahasiswa Sistem Informasi yang membuat aplikasi Android dan desktop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tema.css">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Public+Sans:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ik-java" viewBox="0 0 24 24"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></symbol>
+  <symbol id="ik-hp" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="ik-api" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.2 1 1.8 1.7 2C10.5 8.5 11 5.5 12 3z"/></symbol>
+  <symbol id="ik-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></symbol>
+  <symbol id="ik-uml" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></symbol>
+  <symbol id="ik-sekolah" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></symbol>
+  <symbol id="ik-buku" viewBox="0 0 24 24"><path d="M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2 2-1.5 5-2 8-2V4c-3 0-6 .5-8 2zM12 6v14"/></symbol>
+  <symbol id="ik-topi" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5-10-5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></symbol>
+  <symbol id="ik-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 20h20"/></symbol>
+</svg>
+
 <div class="loader" id="loader" aria-hidden="true">
-  <p class="loader-nama">Rinaldo</p>
+  <span class="ikon i1"><svg class="ik"><use href="#ik-java"/></svg></span>
+  <span class="ikon i2"><svg class="ik"><use href="#ik-hp"/></svg></span>
+  <span class="ikon i3"><svg class="ik"><use href="#ik-api"/></svg></span>
+  <span class="ikon i4"><svg class="ik"><use href="#ik-db"/></svg></span>
+  <span class="ikon i5"><svg class="ik"><use href="#ik-uml"/></svg></span>
+
+  <div class="loader-tengah">
+    <p class="loader-sapa">HALO, SAYA</p>
+    <p class="loader-nama">Rin<em>aldo</em></p>
+    <p class="loader-tahun">PORTOFOLIO 2026</p>
+  </div>
+
+  <div class="loader-bawah"><span>MEMUAT PORTOFOLIO</span><span id="loaderAngka">0</span></div>
   <div class="loader-bar"><i id="loaderBar"></i></div>
-  <p class="loader-angka" id="loaderAngka">0</p>
 </div>
 
   <header>
@@ -55,9 +79,14 @@
       <img src="img/foto.jpg" alt="Foto Rinaldo Dwi Ferdianzah">
     </div>
   </div>
-
-  <h3 class="sub">Pendidikan</h3>
-  <ol class="timeline">
+  <div class="panel-jalur">
+  <div class="jalur-atas">
+    <p class="jalur-label">JALUR BELAJAR</p>
+    <p class="jalur-hitung">01-04</p>
+  </div>
+  <h3 class="jalur-judul">Perjalanan <em>Pendidikan</em></h3>
+  <div class="jalur" id="jalur"></div>
+</div>
     <li class="now">
       <time>2025 - sekarang</time>
       <h4>S1 Sistem Informasi</h4>
@@ -215,6 +244,8 @@
   <script src="js/main.js"></script>
   <script src="js/swarm.js"></script>
   <script src="js/animasi.js"></script>
+  <script src="js/jalur.js"></script>
+
 
 </body>
 </html>

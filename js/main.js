@@ -28,7 +28,7 @@
   function jalan(sekarang) {
     const p = Math.min((sekarang - mulai) / durasi, 1);
     bar.style.width = p * 100 + "%";
-    angka.textContent = Math.round(p * 100);
+    angka.textContent = String(Math.round(p * 100)).padStart(3, "0");
 
     if (p < 1) {
       requestAnimationFrame(jalan);

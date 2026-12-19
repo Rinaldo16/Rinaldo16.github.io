@@ -11,6 +11,11 @@
 @keyframes kedip{50%{opacity:0}}
 .nama .k{display:inline-block;white-space:nowrap}
 .nama .h{display:inline-block;font-style:normal;transition:translate .3s cubic-bezier(.2,.7,.2,1),scale .3s cubic-bezier(.2,.7,.2,1)}
+.js .nama span{opacity:1;transform:none}
+.js.siap .nama span{animation:none}
+.js .nama .h{opacity:0}
+.js.siap .nama .h{animation:hurufMasuk .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 60ms + 150ms)}
+@keyframes hurufMasuk{from{opacity:0;transform:translateY(.6em) rotate(8deg)}to{opacity:1;transform:none}}
 .ticker{margin:2rem -2rem 0;overflow:hidden;border-block:1px solid var(--line);padding:1.1rem 0}
 .trek{display:flex;width:max-content;animation:jalan 30s linear infinite}
 .trek span{padding-right:3rem;white-space:nowrap;font:800 clamp(1.6rem,4vw,2.6rem)/1 var(--head);color:transparent;-webkit-text-stroke:1.5px var(--muted)}
@@ -50,27 +55,31 @@
 
   // 2. Huruf nama bergelombang mengikuti kursor
   const h1 = document.querySelector(".nama");
-  if (h1 && adaMouse) {
+  if (h1) {
     h1.setAttribute("aria-label", Array.from(h1.children).map((s) => s.textContent.trim()).join(" "));
     const huruf = [];
+    let urut = 0;
     h1.querySelectorAll(":scope > span").forEach((s) => {
       const teks = s.textContent.trim();
       s.textContent = "";
       s.setAttribute("aria-hidden", "true");
       teks.split(" ").forEach((kata, ik) => {
-        if (ik) s.append(" ");
+        if (ik) { s.append(" "); urut += 2; }
         const k = document.createElement("i");
         k.className = "k";
         for (const c of kata) {
           const h = document.createElement("i");
           h.className = "h";
           h.textContent = c;
+          h.style.setProperty("--i", urut++);
           k.append(h);
           huruf.push(h);
         }
         s.append(k);
       });
+      urut += 3;
     });
+    if (adaMouse) {
     let nampak = true, kursor = null, antri = false;
     new IntersectionObserver((d) => { nampak = d[0].isIntersecting; }).observe(h1);
     const gelombang = function () {
@@ -92,6 +101,7 @@
       if (!antri) { antri = true; requestAnimationFrame(gelombang); }
     }, { passive: true });
     document.addEventListener("mouseleave", () => { kursor = { x: -9999, y: -9999 }; gelombang(); });
+    }
   }
 
   // 3. Ticker teknologi di bawah hero, ngebut saat di-scroll
